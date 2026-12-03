@@ -5,3 +5,5 @@
 .project-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--soft);border-radius:2px;margin:0 0 22px}
 .featured .project-photo{margin-bottom:24px}
 .project-row .project-photo{margin-bottom:20px}
+
+.featured .project-photo,.project-row .project-photo{margin-top:8px}

@@ -7,7 +7,7 @@ const tags=items=>`<div class="tags">${items.map(t=>`<span>${esc(t)}</span>`).jo
 const detailButton=p=>`<button class="detail-button" type="button" data-project="${p.id}" aria-label="Voir le projet : ${esc(p.title)}">Voir le projet</button>`;
 const projectPhoto=p=>`<img class="project-photo" src="${esc(p.image)}" alt="" width="800" height="450" loading="lazy" decoding="async">`;
 const highlights=[25,26,28];
-$('featured').innerHTML=highlights.map(id=>projects.find(p=>p.id===id)).filter(Boolean).map(p=>`<article>${projectPhoto(p)}<span class="category">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p>${tags(p.tech.slice(0,4))}${detailButton(p)}</article>`).join('');
+$('featured').innerHTML=highlights.map(id=>projects.find(p=>p.id===id)).filter(Boolean).map(p=>`<article><span class="category">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${projectPhoto(p)}<p>${esc(p.subtitle)}</p>${tags(p.tech.slice(0,4))}${detailButton(p)}</article>`).join('');
 let projectFilter='Tous',certFilter='Tous';
 function makeFilters(id,categories,onSelect){
  $(id).innerHTML=categories.map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
@@ -17,7 +17,7 @@ function renderProjects(){
  const query=$('search').value.trim().toLocaleLowerCase('fr');
  const selected=projects.filter(p=>(projectFilter==='Tous'||p.category===projectFilter)&&[p.title,p.subtitle,p.category,...p.tech].join(' ').toLocaleLowerCase('fr').includes(query));
  $('project-status').textContent=`${selected.length} projet${selected.length>1?'s':''} sur ${projects.length}`;
- $('project-list').innerHTML=selected.length?selected.map(p=>`<article class="project-row">${projectPhoto(p)}<span class="category">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p>${tags(p.tech)}${detailButton(p)}</article>`).join(''):'<p class="empty">Aucun projet ne correspond à cette recherche. Essayez un autre mot ou une autre catégorie.</p>';
+ $('project-list').innerHTML=selected.length?selected.map(p=>`<article class="project-row"><span class="category">${esc(p.category)}</span><h3>${esc(p.title)}</h3>${projectPhoto(p)}<p>${esc(p.subtitle)}</p>${tags(p.tech)}${detailButton(p)}</article>`).join(''):'<p class="empty">Aucun projet ne correspond à cette recherche. Essayez un autre mot ou une autre catégorie.</p>';
 }
 makeFilters('project-filters',['Tous',...new Set(projects.map(p=>p.category))],c=>{projectFilter=c;renderProjects();});
 $('search').addEventListener('input',renderProjects);renderProjects();
