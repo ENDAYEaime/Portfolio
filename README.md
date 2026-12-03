@@ -1,3 +1,23 @@
+<!-- portfolio-site-current -->
+## Site publié — 29 projets
+
+Le site GitHub Pages utilise `index.html` et `assets/portfolio/` à la racine.
+Il reprend les **29 projets et les 25 diplômes/certifications** du portfolio précédemment hébergé sur Emergent, avec une présentation plus sobre.
+
+- Site : https://endayeaime.github.io/Portfolio/
+- Contenus : `assets/portfolio/data.js`.
+- Présentation : `assets/portfolio/site.css`.
+- Recherche, filtres et fiches projet : `assets/portfolio/site.js`.
+- Documents PDF : `diplome/` ; dossiers de projets conservés pour garder les liens fonctionnels.
+- Source React récupérée depuis la source map publique du site Emergent : `source/emergent/App.js` (référence, non utilisée pour servir le site).
+- L'ancien dossier `frontend/` n'est plus l'interface publiée ; les anciens fichiers sont conservés comme historique.
+
+Aucun abonnement Emergent, serveur Python, installation npm ou compilation n'est nécessaire pour servir ce site. GitHub Pages publie la branche `main`, dossier `/`. `.nojekyll` permet de servir les fichiers directement.
+
+Pour un aperçu local : `python3 -m http.server 8765`, puis ouvrir http://localhost:8765.
+
+---
+
 # Aimé Endaye — Portfolio Data & Data Engineering
 
 > Site web portfolio présentant mes projets en Data Science, Data Analyse et Data Engineering.  
